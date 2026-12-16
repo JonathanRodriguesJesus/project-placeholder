@@ -1,23 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// A Torre é um arquivo único (public/torre-outbound.html), gerado fora da Lovable.
+// Para atualizar os dados, basta trocar esse arquivo; esta rota só o mostra em tela cheia.
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Torre de Controle Outbound · Rede ANCORA" },
+      { name: "description", content: "Torre de Controle Outbound da Rede ANCORA" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <iframe
+      src="/torre-outbound.html"
+      title="Torre de Controle Outbound"
+      allow="fullscreen"
+      className="fixed inset-0 h-full w-full border-0"
+    />
   );
 }
