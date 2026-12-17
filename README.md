@@ -23,4 +23,4 @@ npm i
 npm run dev
 ```
 
-<!-- teste de conexao com a Lovable: 17/12/2026 -->
+<!-- teste de conexao com a Lovable: 17/12/2026, repositorio torre-outbound -->
